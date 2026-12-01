@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 32,
     lineHeight: 44,
-    fontWeight: 600,
+    fontWeight: 800,
   },
   link: {
     lineHeight: 30,
@@ -47,7 +47,8 @@ const styles = StyleSheet.create({
   linkPrimary: {
     lineHeight: 30,
     fontSize: 14,
-    color: '#3c87f7',
+    fontWeight: 700,
+    color: '#2563EB',
   },
   code: {
     fontFamily: Fonts.mono,

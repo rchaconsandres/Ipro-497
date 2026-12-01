@@ -9,47 +9,66 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#13233A',
-    background: '#EEF5FB',
+    text: '#101828',
+    background: '#FFFFFF',
     backgroundElement: '#FFFFFF',
-    backgroundSelected: '#DCEAF7',
-    textSecondary: '#5B6B7C',
-    tint: '#2A6FDB',
-    tintSoft: '#DCE9FB',
-    success: '#2E9E6A',
-    warning: '#B86E00',
-    warningSoft: '#FFF1DC',
+    backgroundSelected: '#EEF2FA',
+    textSecondary: '#5A6478',
+    border: '#E8ECF4',
+    tint: '#2563EB',
+    tintSoft: '#E6EEFF',
+    success: '#059669',
+    warning: '#D97706',
+    warningSoft: '#FFF4DB',
     // One soft background + strong icon color per app section.
-    learn: '#DCEBFB',
-    learnIcon: '#2A6FDB',
-    checklist: '#DDF3EA',
-    checklistIcon: '#2E9E6A',
-    articles: '#ECE6FB',
-    articlesIcon: '#7B5CD6',
-    community: '#FDE8D7',
-    communityIcon: '#D9702A',
+    learn: '#E6EEFF',
+    learnIcon: '#2563EB',
+    checklist: '#DDF7EC',
+    checklistIcon: '#059669',
+    articles: '#F1EAFF',
+    articlesIcon: '#7C3AED',
+    community: '#FFEADB',
+    communityIcon: '#EA580C',
   },
   dark: {
-    text: '#F2F6FA',
-    background: '#0B1520',
-    backgroundElement: '#16222F',
-    backgroundSelected: '#22303F',
-    textSecondary: '#A3B1C0',
-    tint: '#6EA8FF',
-    tintSoft: '#1D3350',
-    success: '#4CC38A',
-    warning: '#F2B259',
-    warningSoft: '#3A2A12',
-    learn: '#1A2E48',
-    learnIcon: '#6EA8FF',
-    checklist: '#16352A',
-    checklistIcon: '#4CC38A',
-    articles: '#2A2445',
-    articlesIcon: '#A68CFF',
-    community: '#3A2718',
-    communityIcon: '#F2A066',
+    text: '#F4F6FB',
+    background: '#0B1020',
+    backgroundElement: '#161C2E',
+    backgroundSelected: '#232B42',
+    textSecondary: '#A6B0C3',
+    border: '#232B42',
+    tint: '#7EA6FF',
+    tintSoft: '#1C2A4D',
+    success: '#34D399',
+    warning: '#FBBF24',
+    warningSoft: '#3A2C0E',
+    learn: '#1C2A4D',
+    learnIcon: '#7EA6FF',
+    checklist: '#0F3326',
+    checklistIcon: '#34D399',
+    articles: '#2B2150',
+    articlesIcon: '#B197FC',
+    community: '#3D2216',
+    communityIcon: '#FF9A5C',
   },
 } as const;
+
+/**
+ * Bold gradients for hero banners, buttons and badges. Every stop is dark enough
+ * for white text on top, so they work the same in light and dark mode.
+ */
+export const Gradients = {
+  home: 'linear-gradient(135deg, #2563EB, #7C3AED 55%, #DB2777)',
+  learn: 'linear-gradient(135deg, #2563EB, #7C3AED)',
+  checklist: 'linear-gradient(135deg, #047857, #0E7490)',
+  articles: 'linear-gradient(135deg, #7C3AED, #DB2777)',
+  community: 'linear-gradient(135deg, #D9480F, #E11D48)',
+} as const;
+
+export type Accent = keyof typeof Gradients;
+
+/** Soft drop shadow so white cards stand out on the white background. */
+export const CardShadow = '0px 4px 16px rgba(16, 24, 40, 0.08)';
 
 export type Section = 'learn' | 'checklist' | 'articles' | 'community';
 

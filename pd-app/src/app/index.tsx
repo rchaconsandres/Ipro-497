@@ -5,8 +5,7 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing, type Section } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Gradients, Spacing, type Section } from '@/constants/theme';
 
 type IconName = Parameters<typeof Icon>[0];
 
@@ -55,31 +54,35 @@ function getGreeting() {
 }
 
 export default function HomeScreen() {
-  const theme = useTheme();
-
   return (
-    <Screen title={getGreeting()} subtitle="You're taking an important step for your health.">
+    <Screen
+      title={getGreeting()}
+      subtitle="You're taking an important step for your health."
+      icon={{ ios: 'heart.fill', md: 'favorite' }}>
       {SECTIONS.map((item) => (
         <Link key={item.title} href={item.href} asChild>
           <Pressable
             accessibilityRole="link"
             style={({ pressed }) => [
               styles.sectionCard,
-              { backgroundColor: theme[item.section] },
+              { backgroundImage: Gradients[item.section] },
               pressed && styles.pressed,
             ]}>
-            <View style={[styles.iconCircle, { backgroundColor: theme[`${item.section}Icon`] }]}>
-              <Icon {...item.icon} color="#FFFFFF" size={26} />
+            <View style={styles.bubble} />
+            <View style={styles.iconCircle}>
+              <Icon {...item.icon} color="#FFFFFF" size={28} />
             </View>
             <View style={styles.sectionText}>
               <ThemedText type="smallBold" style={styles.sectionTitle}>
                 {item.title}
               </ThemedText>
-              <ThemedText type="small" themeColor="textSecondary">
+              <ThemedText type="small" style={styles.sectionDescription}>
                 {item.description}
               </ThemedText>
             </View>
-            <Icon ios="chevron.right" md="chevron_right" color={theme.textSecondary} size={18} />
+            <View style={styles.chevron}>
+              <Icon ios="chevron.right" md="chevron_right" color="#FFFFFF" size={18} />
+            </View>
           </Pressable>
         </Link>
       ))}
@@ -99,22 +102,48 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     padding: Spacing.three,
     borderRadius: Spacing.four,
-    minHeight: 88,
+    minHeight: 96,
+    overflow: 'hidden',
+    boxShadow: '0px 8px 20px rgba(16, 24, 40, 0.15)',
+  },
+  bubble: {
+    position: 'absolute',
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    right: -40,
+    top: -60,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
   },
   iconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+  },
+  chevron: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
   },
   sectionText: {
     flex: 1,
     gap: Spacing.half,
   },
   sectionTitle: {
-    fontSize: 18,
-    lineHeight: 24,
+    color: '#FFFFFF',
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: 800,
+  },
+  sectionDescription: {
+    color: '#FFFFFF',
+    opacity: 0.95,
   },
   pressed: {
     opacity: 0.7,

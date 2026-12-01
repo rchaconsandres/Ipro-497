@@ -9,7 +9,7 @@ import {
 import type { ComponentProps } from 'react';
 import { Pressable, View, StyleSheet } from 'react-native';
 
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { CardShadow, MaxContentWidth, Spacing } from '@/constants/theme';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
@@ -49,9 +49,9 @@ export function TabButton({ children, isFocused, ref, ...props }: TabTriggerSlot
       ref={ref as ComponentProps<typeof Pressable>['ref']}
       style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
-        type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
+        type={isFocused ? 'tint' : 'backgroundElement'}
         style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
+        <ThemedText type="smallBold" themeColor={isFocused ? 'backgroundElement' : 'textSecondary'}>
           {children}
         </ThemedText>
       </ThemedView>
@@ -62,8 +62,8 @@ export function TabButton({ children, isFocused, ref, ...props }: TabTriggerSlot
 export function CustomTabList(props: TabListProps) {
   return (
     <View {...props} style={styles.tabListContainer}>
-      <ThemedView type="backgroundElement" style={styles.innerContainer}>
-        <ThemedText type="smallBold" style={styles.brandText}>
+      <ThemedView type="backgroundElement" style={[styles.innerContainer, { boxShadow: CardShadow }]}>
+        <ThemedText type="smallBold" themeColor="tint" style={styles.brandText}>
           PD App
         </ThemedText>
 

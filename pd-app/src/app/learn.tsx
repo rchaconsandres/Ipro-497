@@ -6,7 +6,7 @@ import { Icon } from '@/components/icon';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Gradients, Spacing } from '@/constants/theme';
 import { JOURNEY, KEY_TAKEAWAY, LESSONS } from '@/content/lessons';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -22,7 +22,11 @@ export default function LearnScreen() {
     );
 
   return (
-    <Screen title="Learn" subtitle="Your personalized PD learning journey.">
+    <Screen
+      title="Learn"
+      subtitle="Your personalized PD learning journey."
+      accent="learn"
+      icon={{ ios: 'book.fill', md: 'menu_book' }}>
       <Card style={{ backgroundColor: theme.learn }}>
         <View style={styles.journey}>
           {JOURNEY.map((step, index) => (
@@ -39,7 +43,7 @@ export default function LearnScreen() {
         <ThemedText type="small">
           {completed.length} of {LESSONS.length} lessons complete
         </ThemedText>
-        <ProgressBar progress={completed.length / LESSONS.length} />
+        <ProgressBar progress={completed.length / LESSONS.length} gradient={Gradients.learn} />
       </Card>
 
       {LESSONS.map((lesson, index) => {
@@ -56,12 +60,12 @@ export default function LearnScreen() {
               <View
                 style={[
                   styles.numberCircle,
-                  { backgroundColor: isDone ? theme.success : theme.learn },
+                  { backgroundImage: isDone ? Gradients.checklist : Gradients.learn },
                 ]}>
                 {isDone ? (
                   <Icon ios="checkmark" md="check" color="#FFFFFF" size={18} />
                 ) : (
-                  <ThemedText type="smallBold" style={{ color: theme.learnIcon }}>
+                  <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
                     {index + 1}
                   </ThemedText>
                 )}
@@ -90,12 +94,12 @@ export default function LearnScreen() {
                   onPress={() => toggleComplete(lesson.id)}
                   style={({ pressed }) => [
                     styles.button,
-                    { backgroundColor: isDone ? theme.backgroundSelected : theme.tint },
+                    isDone
+                      ? { backgroundColor: theme.backgroundSelected }
+                      : { backgroundImage: Gradients.learn },
                     pressed && styles.pressed,
                   ]}>
-                  <ThemedText
-                    type="smallBold"
-                    style={{ color: isDone ? theme.text : theme.backgroundElement }}>
+                  <ThemedText type="smallBold" style={{ color: isDone ? theme.text : '#FFFFFF' }}>
                     {isDone ? 'Mark as not complete' : 'Mark as complete'}
                   </ThemedText>
                 </Pressable>
@@ -105,7 +109,7 @@ export default function LearnScreen() {
         );
       })}
 
-      <Card style={[styles.takeaway, { backgroundColor: theme.learn }]}>
+      <Card style={[styles.takeaway, { backgroundColor: theme.warningSoft }]}>
         <Icon ios="lightbulb.fill" md="lightbulb" color={theme.warning} size={24} />
         <View style={styles.lessonText}>
           <ThemedText type="smallBold">Key Takeaway</ThemedText>
@@ -153,7 +157,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: Spacing.three,
+    borderRadius: 24,
   },
   takeaway: {
     flexDirection: 'row',

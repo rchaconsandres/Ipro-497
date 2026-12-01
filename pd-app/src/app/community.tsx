@@ -7,9 +7,22 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Gradients, Spacing } from '@/constants/theme';
 import { COMMUNITY_NOTE, POSTS, TOPICS, type Topic } from '@/content/community';
 import { useTheme } from '@/hooks/use-theme';
+
+// Each author gets one of these so the feed isn't a wall of the same color.
+const AVATAR_GRADIENTS = [
+  Gradients.community,
+  Gradients.learn,
+  Gradients.checklist,
+  Gradients.articles,
+];
+
+function avatarGradient(name: string) {
+  const sum = [...name].reduce((total, char) => total + char.charCodeAt(0), 0);
+  return AVATAR_GRADIENTS[sum % AVATAR_GRADIENTS.length];
+}
 
 function initials(name: string) {
   return name
@@ -32,8 +45,12 @@ export default function CommunityScreen() {
   );
 
   return (
-    <Screen title="Community Board" subtitle="Questions, tips and wins from people living with PD.">
-      <View style={[styles.search, { backgroundColor: theme.backgroundElement }]}>
+    <Screen
+      title="Community Board"
+      subtitle="Questions, tips and wins from people living with PD."
+      accent="community"
+      icon={{ ios: 'person.3.fill', md: 'groups' }}>
+      <View style={[styles.search, { backgroundColor: theme.backgroundSelected }]}>
         <Icon ios="magnifyingglass" md="search" color={theme.textSecondary} size={18} />
         <TextInput
           value={query}
@@ -46,13 +63,19 @@ export default function CommunityScreen() {
       </View>
 
       <View style={styles.topics}>
-        <Chip label="All" selected={topic === null} onPress={() => setTopic(null)} />
+        <Chip
+          label="All"
+          selected={topic === null}
+          onPress={() => setTopic(null)}
+          gradient={Gradients.community}
+        />
         {TOPICS.map((item) => (
           <Chip
             key={item}
             label={item}
             selected={topic === item}
             onPress={() => setTopic(topic === item ? null : item)}
+            gradient={Gradients.community}
           />
         ))}
       </View>
@@ -72,8 +95,8 @@ export default function CommunityScreen() {
       {posts.map((post) => (
         <Card key={post.id}>
           <View style={styles.postHeader}>
-            <View style={[styles.avatar, { backgroundColor: theme.community }]}>
-              <ThemedText type="smallBold" style={{ color: theme.communityIcon }}>
+            <View style={[styles.avatar, { backgroundImage: avatarGradient(post.author) }]}>
+              <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
                 {initials(post.author)}
               </ThemedText>
             </View>
@@ -106,10 +129,12 @@ export default function CommunityScreen() {
       <Notice>{COMMUNITY_NOTE}</Notice>
 
       {/* The board is read-only for now (Phase 4). Posting needs login and the API. */}
-      <View style={[styles.createPost, { backgroundColor: theme.community }]}>
-        <Icon ios="plus.circle.fill" md="add_circle" color={theme.communityIcon} size={22} />
-        <ThemedText type="smallBold">Create Post</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+      <View style={[styles.createPost, { backgroundImage: Gradients.community }]}>
+        <Icon ios="plus.circle.fill" md="add_circle" color="#FFFFFF" size={22} />
+        <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
+          Create Post
+        </ThemedText>
+        <ThemedText type="small" style={{ color: '#FFFFFF', opacity: 0.9 }}>
           (coming soon)
         </ThemedText>
       </View>

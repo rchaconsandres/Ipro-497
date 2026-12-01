@@ -7,7 +7,7 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Gradients, Spacing } from '@/constants/theme';
 import { ARTICLES } from '@/content/articles';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -16,7 +16,11 @@ export default function ArticlesScreen() {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <Screen title="Articles" subtitle="Helpful reads and tips for everyday living.">
+    <Screen
+      title="Articles"
+      subtitle="Helpful reads and tips for everyday living."
+      accent="articles"
+      icon={{ ios: 'newspaper.fill', md: 'article' }}>
       {ARTICLES.map((article) => {
         const isOpen = openId === article.id;
 
@@ -27,17 +31,19 @@ export default function ArticlesScreen() {
               accessibilityRole="button"
               accessibilityState={{ expanded: isOpen }}
               style={({ pressed }) => [styles.header, pressed && styles.pressed]}>
-              <View style={[styles.iconTile, { backgroundColor: theme.articles }]}>
-                <Icon ios="doc.text.fill" md="article" color={theme.articlesIcon} size={24} />
+              <View style={[styles.iconTile, { backgroundImage: Gradients.articles }]}>
+                <Icon ios="doc.text.fill" md="article" color="#FFFFFF" size={24} />
               </View>
               <View style={styles.flex}>
                 <ThemedText type="smallBold">{article.title}</ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
                   {article.summary}
                 </ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  {article.minutes} min read
-                </ThemedText>
+                <View style={[styles.readBadge, { backgroundColor: theme.articles }]}>
+                  <ThemedText type="smallBold" style={{ color: theme.articlesIcon }}>
+                    {article.minutes} min read
+                  </ThemedText>
+                </View>
               </View>
               <Icon
                 ios={isOpen ? 'chevron.up' : 'chevron.down'}
@@ -98,6 +104,13 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.three,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  readBadge: {
+    alignSelf: 'flex-start',
+    marginTop: Spacing.one,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.half,
+    borderRadius: Spacing.two,
   },
   body: {
     gap: Spacing.three,

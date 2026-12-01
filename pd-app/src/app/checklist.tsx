@@ -8,7 +8,7 @@ import { Notice } from '@/components/notice';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Gradients, Spacing } from '@/constants/theme';
 import { CHECKLIST_NOTE, CHECKLISTS, type Checklist } from '@/content/checklists';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -40,7 +40,11 @@ export default function ChecklistScreen() {
     setDone((current) => ({ ...current, [list.id]: list.steps.map(() => false) }));
 
   return (
-    <Screen title="Treatment Checklist">
+    <Screen
+      title="Treatment Checklist"
+      subtitle="Go step by step at your own pace."
+      accent="checklist"
+      icon={{ ios: 'checklist', md: 'checklist' }}>
       <View style={styles.tabs}>
         {CHECKLISTS.map((item) => (
           <Chip
@@ -48,6 +52,7 @@ export default function ChecklistScreen() {
             label={item.label}
             selected={item.id === activeId}
             onPress={() => setActiveId(item.id)}
+            gradient={Gradients.checklist}
           />
         ))}
       </View>
@@ -76,8 +81,8 @@ export default function ChecklistScreen() {
           accessibilityState={{ checked: checked[index] }}
           style={({ pressed }) => pressed && styles.pressed}>
           <Card style={styles.stepRow}>
-            <View style={[styles.numberCircle, { backgroundColor: theme.checklist }]}>
-              <ThemedText type="smallBold" style={{ color: theme.checklistIcon }}>
+            <View style={[styles.numberCircle, { backgroundImage: Gradients.checklist }]}>
+              <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
                 {index + 1}
               </ThemedText>
             </View>
@@ -91,7 +96,7 @@ export default function ChecklistScreen() {
               style={[
                 styles.checkCircle,
                 checked[index]
-                  ? { backgroundColor: theme.success, borderColor: theme.success }
+                  ? { backgroundImage: Gradients.checklist, borderColor: 'transparent' }
                   : { borderColor: theme.textSecondary },
               ]}>
               {checked[index] && <Icon ios="checkmark" md="check" color="#FFFFFF" size={16} />}
@@ -101,16 +106,22 @@ export default function ChecklistScreen() {
       ))}
 
       {allDone && (
-        <Card style={[styles.headingRow, { backgroundColor: theme.checklist }]}>
-          <Icon ios="checkmark.seal.fill" md="verified" color={theme.success} size={28} />
-          <ThemedText type="smallBold" style={styles.flex}>
+        <Card
+          style={[
+            styles.headingRow,
+            { backgroundImage: Gradients.checklist, borderColor: 'transparent' },
+          ]}>
+          <Icon ios="checkmark.seal.fill" md="verified" color="#FFFFFF" size={28} />
+          <ThemedText type="smallBold" style={[styles.flex, { color: '#FFFFFF' }]}>
             All steps checked. Nice work!
           </ThemedText>
         </Card>
       )}
 
       <Pressable onPress={reset} style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedText type="linkPrimary">Reset this checklist</ThemedText>
+        <ThemedText type="linkPrimary" style={{ color: theme.checklistIcon }}>
+          Reset this checklist
+        </ThemedText>
       </Pressable>
 
       <Notice tone="warning">{CHECKLIST_NOTE}</Notice>
