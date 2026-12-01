@@ -1,4 +1,4 @@
-import { Link, type Href } from 'expo-router';
+import { type Href, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
@@ -54,36 +54,38 @@ function getGreeting() {
 }
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
     <Screen
       title={getGreeting()}
       subtitle="You're taking an important step for your health."
       icon={{ ios: 'heart.fill', md: 'favorite' }}>
       {SECTIONS.map((item) => (
-        <Link key={item.title} href={item.href} asChild>
-          <Pressable
-            accessibilityRole="link"
-            style={({ pressed }) => [
-              styles.sectionCard,
-              gradientStyle(Gradients[item.section]),
-              pressed && styles.pressed,
-            ]}>
-            <View style={styles.iconCircle}>
-              <Icon {...item.icon} color="#FFFFFF" size={28} />
-            </View>
-            <View style={styles.sectionText}>
-              <ThemedText type="smallBold" style={styles.sectionTitle}>
-                {item.title}
-              </ThemedText>
-              <ThemedText type="small" style={styles.sectionDescription}>
-                {item.description}
-              </ThemedText>
-            </View>
-            <View style={styles.chevron}>
-              <Icon ios="chevron.right" md="chevron_right" color="#FFFFFF" size={18} />
-            </View>
-          </Pressable>
-        </Link>
+        <Pressable
+          key={item.title}
+          onPress={() => router.push(item.href)}
+          accessibilityRole="link"
+          style={({ pressed }) => [
+            styles.sectionCard,
+            gradientStyle(Gradients[item.section]),
+            pressed && styles.pressed,
+          ]}>
+          <View style={styles.iconCircle}>
+            <Icon {...item.icon} color="#FFFFFF" size={28} />
+          </View>
+          <View style={styles.sectionText}>
+            <ThemedText type="smallBold" style={styles.sectionTitle}>
+              {item.title}
+            </ThemedText>
+            <ThemedText type="small" style={styles.sectionDescription}>
+              {item.description}
+            </ThemedText>
+          </View>
+          <View style={styles.chevron}>
+            <Icon ios="chevron.right" md="chevron_right" color="#FFFFFF" size={18} />
+          </View>
+        </Pressable>
       ))}
 
       <Notice>
