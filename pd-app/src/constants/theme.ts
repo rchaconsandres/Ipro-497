@@ -111,3 +111,14 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * Style for a gradient background with a solid fallback color (the gradient's
+ * first color), so the element never turns invisible if the gradient can't draw.
+ */
+export function gradientStyle(gradient: string) {
+  return {
+    backgroundColor: gradient.match(/#[0-9A-Fa-f]{6}/)?.[0],
+    backgroundImage: gradient,
+  };
+}

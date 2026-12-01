@@ -6,7 +6,7 @@ import { Icon } from '@/components/icon';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing } from '@/constants/theme';
 import { JOURNEY, KEY_TAKEAWAY, LESSONS } from '@/content/lessons';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -60,7 +60,7 @@ export default function LearnScreen() {
               <View
                 style={[
                   styles.numberCircle,
-                  { backgroundImage: isDone ? Gradients.checklist : Gradients.learn },
+                  gradientStyle(isDone ? Gradients.checklist : Gradients.learn),
                 ]}>
                 {isDone ? (
                   <Icon ios="checkmark" md="check" color="#FFFFFF" size={18} />
@@ -96,7 +96,7 @@ export default function LearnScreen() {
                     styles.button,
                     isDone
                       ? { backgroundColor: theme.backgroundSelected }
-                      : { backgroundImage: Gradients.learn },
+                      : gradientStyle(Gradients.learn),
                     pressed && styles.pressed,
                   ]}>
                   <ThemedText type="smallBold" style={{ color: isDone ? theme.text : '#FFFFFF' }}>

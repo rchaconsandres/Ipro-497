@@ -7,7 +7,7 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing } from '@/constants/theme';
 import { ARTICLES } from '@/content/articles';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -31,7 +31,7 @@ export default function ArticlesScreen() {
               accessibilityRole="button"
               accessibilityState={{ expanded: isOpen }}
               style={({ pressed }) => [styles.header, pressed && styles.pressed]}>
-              <View style={[styles.iconTile, { backgroundImage: Gradients.articles }]}>
+              <View style={[styles.iconTile, gradientStyle(Gradients.articles)]}>
                 <Icon ios="doc.text.fill" md="article" color="#FFFFFF" size={24} />
               </View>
               <View style={styles.flex}>

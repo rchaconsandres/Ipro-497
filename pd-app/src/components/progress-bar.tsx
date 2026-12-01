@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { Gradients } from '@/constants/theme';
+import { Gradients, gradientStyle } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type ProgressBarProps = {
@@ -18,7 +18,7 @@ export function ProgressBar({ progress, gradient = Gradients.checklist }: Progre
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
       style={[styles.track, { backgroundColor: theme.backgroundSelected }]}>
-      <View style={[styles.fill, { backgroundImage: gradient, width: `${progress * 100}%` }]} />
+      <View style={[styles.fill, { ...gradientStyle(gradient), width: `${progress * 100}%` }]} />
     </View>
   );
 }

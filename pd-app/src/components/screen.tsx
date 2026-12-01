@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
 import { ThemedView } from '@/components/themed-view';
-import { type Accent, BottomTabInset, Gradients, MaxContentWidth, Spacing } from '@/constants/theme';
+import { type Accent, BottomTabInset, Gradients, gradientStyle, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type IconName = Parameters<typeof Icon>[0];
@@ -50,7 +50,7 @@ export function Screen({ title, subtitle, accent = 'home', icon, children }: Scr
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
         <View style={styles.header}>
-          <View style={[styles.hero, { backgroundImage: Gradients[accent] }]}>
+          <View style={[styles.hero, gradientStyle(Gradients[accent])]}>
             {/* Decorative bubble for a bit of depth. */}
             <View style={[styles.bubble, styles.bubbleSmall]} />
 

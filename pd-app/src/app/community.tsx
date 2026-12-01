@@ -7,7 +7,7 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing } from '@/constants/theme';
 import { COMMUNITY_NOTE, POSTS, TOPICS, type Topic } from '@/content/community';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -95,7 +95,7 @@ export default function CommunityScreen() {
       {posts.map((post) => (
         <Card key={post.id}>
           <View style={styles.postHeader}>
-            <View style={[styles.avatar, { backgroundImage: avatarGradient(post.author) }]}>
+            <View style={[styles.avatar, gradientStyle(avatarGradient(post.author))]}>
               <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
                 {initials(post.author)}
               </ThemedText>
@@ -129,7 +129,7 @@ export default function CommunityScreen() {
       <Notice>{COMMUNITY_NOTE}</Notice>
 
       {/* The board is read-only for now (Phase 4). Posting needs login and the API. */}
-      <View style={[styles.createPost, { backgroundImage: Gradients.community }]}>
+      <View style={[styles.createPost, gradientStyle(Gradients.community)]}>
         <Icon ios="plus.circle.fill" md="add_circle" color="#FFFFFF" size={22} />
         <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
           Create Post

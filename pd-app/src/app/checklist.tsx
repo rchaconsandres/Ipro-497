@@ -8,7 +8,7 @@ import { Notice } from '@/components/notice';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing } from '@/constants/theme';
 import { CHECKLIST_NOTE, CHECKLISTS, type Checklist } from '@/content/checklists';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -81,7 +81,7 @@ export default function ChecklistScreen() {
           accessibilityState={{ checked: checked[index] }}
           style={({ pressed }) => pressed && styles.pressed}>
           <Card style={styles.stepRow}>
-            <View style={[styles.numberCircle, { backgroundImage: Gradients.checklist }]}>
+            <View style={[styles.numberCircle, gradientStyle(Gradients.checklist)]}>
               <ThemedText type="smallBold" style={{ color: '#FFFFFF' }}>
                 {index + 1}
               </ThemedText>
@@ -96,7 +96,7 @@ export default function ChecklistScreen() {
               style={[
                 styles.checkCircle,
                 checked[index]
-                  ? { backgroundImage: Gradients.checklist, borderColor: 'transparent' }
+                  ? { ...gradientStyle(Gradients.checklist), borderColor: 'transparent' }
                   : { borderColor: theme.textSecondary },
               ]}>
               {checked[index] && <Icon ios="checkmark" md="check" color="#FFFFFF" size={16} />}
@@ -109,7 +109,7 @@ export default function ChecklistScreen() {
         <Card
           style={[
             styles.headingRow,
-            { backgroundImage: Gradients.checklist, borderColor: 'transparent' },
+            { ...gradientStyle(Gradients.checklist), borderColor: 'transparent' },
           ]}>
           <Icon ios="checkmark.seal.fill" md="verified" color="#FFFFFF" size={28} />
           <ThemedText type="smallBold" style={[styles.flex, { color: '#FFFFFF' }]}>

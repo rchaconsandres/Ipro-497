@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type ChipProps = {
@@ -23,7 +23,7 @@ export function Chip({ label, selected, onPress, gradient = Gradients.learn }: C
       accessibilityState={{ selected }}
       style={({ pressed }) => [
         styles.chip,
-        selected ? { backgroundImage: gradient } : { backgroundColor: theme.backgroundSelected },
+        selected ? gradientStyle(gradient) : { backgroundColor: theme.backgroundSelected },
         pressed && styles.pressed,
       ]}>
       <ThemedText type="smallBold" style={{ color: selected ? '#FFFFFF' : theme.text }}>

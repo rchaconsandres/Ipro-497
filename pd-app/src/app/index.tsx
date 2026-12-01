@@ -5,7 +5,7 @@ import { Icon } from '@/components/icon';
 import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { Gradients, Spacing, type Section } from '@/constants/theme';
+import { Gradients, gradientStyle, Spacing, type Section } from '@/constants/theme';
 
 type IconName = Parameters<typeof Icon>[0];
 
@@ -65,7 +65,7 @@ export default function HomeScreen() {
             accessibilityRole="link"
             style={({ pressed }) => [
               styles.sectionCard,
-              { backgroundImage: Gradients[item.section] },
+              gradientStyle(Gradients[item.section]),
               pressed && styles.pressed,
             ]}>
             <View style={styles.iconCircle}>
