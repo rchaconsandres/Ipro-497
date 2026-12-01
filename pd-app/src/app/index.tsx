@@ -68,7 +68,6 @@ export default function HomeScreen() {
               { backgroundImage: Gradients[item.section] },
               pressed && styles.pressed,
             ]}>
-            <View style={styles.bubble} />
             <View style={styles.iconCircle}>
               <Icon {...item.icon} color="#FFFFFF" size={28} />
             </View>
@@ -105,15 +104,6 @@ const styles = StyleSheet.create({
     minHeight: 96,
     overflow: 'hidden',
     boxShadow: '0px 8px 20px rgba(16, 24, 40, 0.15)',
-  },
-  bubble: {
-    position: 'absolute',
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    right: -40,
-    top: -60,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
   },
   iconCircle: {
     width: 56,

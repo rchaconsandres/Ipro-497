@@ -51,8 +51,7 @@ export function Screen({ title, subtitle, accent = 'home', icon, children }: Scr
       <ThemedView style={styles.container}>
         <View style={styles.header}>
           <View style={[styles.hero, { backgroundImage: Gradients[accent] }]}>
-            {/* Decorative bubbles for a bit of depth. */}
-            <View style={[styles.bubble, styles.bubbleLarge]} />
+            {/* Decorative bubble for a bit of depth. */}
             <View style={[styles.bubble, styles.bubbleSmall]} />
 
             <View style={styles.heroText}>
@@ -126,13 +125,6 @@ const styles = StyleSheet.create({
   bubble: {
     position: 'absolute',
     backgroundColor: 'rgba(255, 255, 255, 0.12)',
-  },
-  bubbleLarge: {
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    top: -70,
-    right: -50,
   },
   bubbleSmall: {
     width: 90,
